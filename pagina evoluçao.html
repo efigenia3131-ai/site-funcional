@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Colégio e Curso Evolução</title>
+    <meta name="description" content="Página inicial do Colégio e Curso Evolução." />
+    <style>
+      :root {
+        --vinho: #7a0f2d;
+        --vinho-escuro: #4e071a;
+        --vinho-claro: #a61f45;
+        --branco: #ffffff;
+        --cinza-claro: #f6f0f2;
+        --text: #2f1f24;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--text);
+        background: linear-gradient(135deg, var(--cinza-claro) 0%, #ffffff 100%);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      header {
+        background: radial-gradient(circle at top left, var(--vinho-claro), var(--vinho-escuro));
+        color: var(--branco);
+        padding: 20px 24px 80px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      header::before,
+      header::after,
+      header .hero::before,
+      header .hero::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.08);
+        filter: blur(1px);
+        animation: float 9s ease-in-out infinite;
+      }
+
+      header::before {
+        width: 280px;
+        height: 280px;
+        top: -100px;
+        right: -80px;
+      }
+
+      header::after {
+        width: 180px;
+        height: 180px;
+        bottom: -60px;
+        left: -40px;
+        animation-delay: 2.5s;
+      }
+
+      header .hero::before {
+        width: 120px;
+        height: 120px;
+        top: 20px;
+        right: 20px;
+        animation-delay: 1s;
+      }
+
+      header .hero::after {
+        width: 90px;
+        height: 90px;
+        bottom: 10px;
+        left: 30px;
+        animation-delay: 3s;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 8px 0 20px;
+      }
+
+      .logo {
+        font-size: 1.6rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo img {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 0 0 3px rgba(255,255,255,0.18), 0 10px 24px rgba(0,0,0,0.25);
+        cursor: pointer;
+        transition: transform 0.2s ease;
+        user-select: none;
+      }
+
+      .logo img:active {
+        animation: logoPlay 0.8s ease forwards;
+      }
+
+      .menu {
+        display: flex;
+        gap: 20px;
+        list-style: none;
+      }
+
+      .menu a {
+        color: var(--branco);
+        text-decoration: none;
+        font-weight: 600;
+        position: relative;
+        transition: opacity 0.2s ease;
+      }
+
+      .menu a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 100%;
+        height: 2px;
+        background: var(--branco);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.3s ease;
+      }
+
+      .menu a:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+
+      .hero {
+        max-width: 1100px;
+        margin: 30px auto 0;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 28px;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero h1 {
+        font-size: 2.7rem;
+        margin-bottom: 14px;
+        animation: fadeUp 1s ease both;
+        text-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      }
+
+      .hero p {
+        font-size: 1.05rem;
+        margin-bottom: 22px;
+        max-width: 620px;
+        animation: fadeUp 1.2s ease both;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 999px;
+        background: var(--branco);
+        color: var(--vinho);
+        text-decoration: none;
+        font-weight: 700;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+        transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+        animation: pulse 2.4s infinite;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, transparent, rgba(122,15,45,0.12), transparent);
+        transform: translateX(-100%);
+        transition: transform 0.6s ease;
+      }
+
+      .btn:hover::before {
+        transform: translateX(100%);
+      }
+
+      .btn:hover {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
+        background: #f9e8ee;
+      }
+
+      .hero-box {
+        background: rgba(255, 255, 255, 0.14);
+        padding: 24px;
+        border-radius: 18px;
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        animation: floatCard 4s ease-in-out infinite;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 18px 40px rgba(0,0,0,0.18);
+        transform-style: preserve-3d;
+      }
+
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 56px 20px 80px;
+      }
+
+      section {
+        margin-bottom: 42px;
+      }
+
+      h2 {
+        color: var(--vinho);
+        margin-bottom: 12px;
+        font-size: 1.8rem;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        background: var(--branco);
+        padding: 24px;
+        border-radius: 16px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        border-top: 4px solid var(--vinho);
+        transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease, filter 0.35s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, transparent 0%, rgba(122,15,45,0.06) 50%, transparent 100%);
+        transform: translateX(-100%);
+        transition: transform 0.7s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 14px 30px rgba(122, 15, 45, 0.18);
+        filter: brightness(1.01);
+      }
+
+      .card:hover::before {
+        transform: translateX(100%);
+      }
+
+      .card h3 {
+        margin-bottom: 8px;
+        color: var(--vinho-escuro);
+      }
+
+      .contato {
+        background: var(--branco);
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        border-left: 5px solid var(--vinho);
+        animation: glow 2.8s ease-in-out infinite alternate;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .contato::after {
+        content: "";
+        position: absolute;
+        right: -60px;
+        top: -60px;
+        width: 140px;
+        height: 140px;
+        background: radial-gradient(circle, rgba(122,15,45,0.14), transparent 70%);
+        animation: rotateGlow 6s linear infinite;
+      }
+
+      footer {
+        text-align: center;
+        padding: 22px 16px;
+        color: #5b6874;
+        background: linear-gradient(90deg, #f3e7eb, #f9f2f4);
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0px) scale(1); }
+        50% { transform: translateY(-18px) scale(1.04); }
+      }
+
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.03); }
+      }
+
+      @keyframes floatCard {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+      }
+
+      @keyframes glow {
+        from { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); }
+        to { box-shadow: 0 10px 28px rgba(122, 15, 45, 0.18); }
+      }
+
+      @keyframes rotateGlow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      @keyframes logoPlay {
+        0% { transform: rotate(0deg) scale(1); }
+        20% { transform: rotate(-18deg) scale(1.04); }
+        40% { transform: rotate(18deg) scale(1.06); }
+        60% { transform: rotate(-12deg) scale(1.03); }
+        80% { transform: rotate(8deg) scale(0.98); }
+        100% {
+          transform: translateY(180px) rotate(90deg) scale(0.2);
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        nav {
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .menu {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo">
+          <img src="https://cce.eduevolucao.com.br/wp-content/themes/facep/images/logo1.png" alt="Logo Evolução" />
+          <span>Evolução</span>
+        </div>
+        <ul class="menu">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#cursos">Cursos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero">
+        <div>
+          <h1>Colégio e Curso Evolução</h1>
+          <p>
+            Educação com excelência, acolhimento e preparação para o futuro.
+            Um espaço onde o aprendizado ganha significado e o aluno é estimulado a crescer.
+          </p>
+          <a href="#contato" class="btn">Fale conosco</a>
+        </div>
+
+        <div class="hero-box">
+          <h3>Por que escolher a Evolução?</h3>
+          <p>Metodologias modernas, acompanhamento próximo e formação integral para cada estudante.</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="sobre">
+        <h2>Sobre nós</h2>
+        <p>
+          O Colégio e Curso Evolução é uma instituição comprometida com a formação de pessoas preparadas, conscientes e confiantes para enfrentar os desafios do presente e do futuro.
+        </p>
+      </section>
+
+      <section id="cursos">
+        <h2>Nossos diferenciais</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Ensino de qualidade</h3>
+            <p>Estrutura acadêmica forte e acompanhamento contínuo.</p>
+          </article>
+          <article class="card">
+            <h3>Preparação para o futuro</h3>
+            <p>Orientação para estudos, carreira e desenvolvimento pessoal.</p>
+          </article>
+          <article class="card">
+            <h3>Ambiente acolhedor</h3>
+            <p>Espaço seguro, respeitoso e motivador para todos.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contato" class="contato">
+        <h2>Entre em contato</h2>
+        <p>Quer saber mais sobre nossas turmas, cursos ou estrutura? Entre em contato conosco.</p>
+        <br />
+        <a href="mailto:contato@evolucao.com.br" class="btn">contato@evolucao.com.br</a>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Colégio e Curso Evolução. Todos os direitos reservados.</p>
+    </footer>
+  </body>
+</html>
